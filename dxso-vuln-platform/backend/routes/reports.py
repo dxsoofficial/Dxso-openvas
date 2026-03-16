@@ -17,7 +17,7 @@ def get_reports(
         first = (page - 1) * limit + 1
         filter_str = f"first={first} rows={limit} sort=creation_time"
         
-        res = gmp.get_reports(filter=filter_str)
+        res = gmp.get_reports(filter_string=filter_str)
         reports = []
         for report in res.findall("report"):
             vulns = parse_report_xml(report)

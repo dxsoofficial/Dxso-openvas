@@ -35,19 +35,19 @@ def get_dashboard_metrics(gmp=Depends(get_gmp_session)):
         # In a real environment, we'd use filters: \
         # gmp.get_results(filter="severity>=9.0")
         
-        res_critical = gmp.get_results(filter="severity>=9.0")
+        res_critical = gmp.get_results(filter_string="severity>=9.0")
         if res_critical.get("status") == "200":
              critical_count = int(res_critical.find("result_count/filtered").text)
              
-        res_high = gmp.get_results(filter="severity>=7.0 and severity<9.0")
+        res_high = gmp.get_results(filter_string="severity>=7.0 and severity<9.0")
         if res_high.get("status") == "200":
              high_count = int(res_high.find("result_count/filtered").text)
              
-        res_medium = gmp.get_results(filter="severity>=4.0 and severity<7.0")
+        res_medium = gmp.get_results(filter_string="severity>=4.0 and severity<7.0")
         if res_medium.get("status") == "200":
              medium_count = int(res_medium.find("result_count/filtered").text)
 
-        res_low = gmp.get_results(filter="severity>0.0 and severity<4.0")
+        res_low = gmp.get_results(filter_string="severity>0.0 and severity<4.0")
         if res_low.get("status") == "200":
              low_count = int(res_low.find("result_count/filtered").text)
 

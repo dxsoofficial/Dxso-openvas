@@ -20,7 +20,7 @@ def get_vulnerabilities(
         first = (page - 1) * limit + 1
         filter_str = f"first={first} rows={limit} sort=severity"
         
-        res = gmp.get_results(filter=filter_str)
+        res = gmp.get_results(filter_string=filter_str)
         # We can reuse the report layout parser logic here or parse results directly
         vulnerabilities = []
         for result in res.findall("result"):

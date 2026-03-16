@@ -23,7 +23,7 @@ def get_assets(
         # Let's try get_assets or get_hosts, if they exist
         assets = []
         try:
-            res = gmp.get_assets(asset_type="host", filter=filter_str)
+            res = gmp.get_assets(asset_type="host", filter_string=filter_str)
             for asset in res.findall("asset"):
                  host_ip = asset.findtext("name", default="Unknown")
                  hostname = asset.findtext("hostname", default=None)
@@ -36,7 +36,7 @@ def get_assets(
                  ))
         except Exception:
              # Fallback to get_targets
-             res = gmp.get_targets(filter=filter_str)
+             res = gmp.get_targets(filter_string=filter_str)
              for t in res.findall("target"):
                  hosts_str = t.findtext("hosts", default="")
                  # If comma separated
