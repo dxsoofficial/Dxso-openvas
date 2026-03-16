@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-gvm
+pydantic
+pydantic-settings
+python-dotenv
+defusedxml

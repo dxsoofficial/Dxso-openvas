@@ -1,0 +1,39 @@
+name: dxso-vuln-platform
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENVAS_HOST=openvas
+      - OPENVAS_PORT=9390
+      - OPENVAS_USERNAME=admin
+      - OPENVAS_PASSWORD=admin
+    # We attempt to connect to the external network where openvas is running.
+    # If openvas was started on the default bridge, DNS 'openvas' might not work unless
+    # it's attached to this user-defined network.
+    networks:
+      - openvas_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - openvas_network
+
+networks:
+  openvas_network:
+    # If the user's openvas container is on a specific network, this should be adjusted.
+    # E.g. name: my_custom_network
+    # external: true
+    driver: bridge
